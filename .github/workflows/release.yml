@@ -13,29 +13,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - uses: pnpm/action-setup@v4
-
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-          cache: 'pnpm'
+          cache: 'npm'
 
       - name: Install dependencies
-        run: pnpm install --frozen-lockfile
+        run: npm ci
 
       - name: Typecheck
-        run: pnpm typecheck
+        run: npm run typecheck
 
       - name: Test
-        run: pnpm test
+        run: npm test
 
       - name: Build
         env:
           GIT_COMMIT: ${{ github.sha }}
-        run: pnpm build
+        run: npm run build
 
       - name: Generate SRI manifest
-        run: pnpm integrity
+        run: npm run integrity
 
       - name: Create dist tarball
         run: tar -czf compliance-verifier-${{ github.ref_name }}.tar.gz -C dist .
