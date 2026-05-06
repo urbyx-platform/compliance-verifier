@@ -1,0 +1,51 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  build-and-release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Build
+        env:
+          GIT_COMMIT: ${{ github.sha }}
+        run: pnpm build
+
+      - name: Generate SRI manifest
+        run: pnpm integrity
+
+      - name: Create dist tarball
+        run: tar -czf compliance-verifier-${{ github.ref_name }}.tar.gz -C dist .
+
+      - name: Create release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "${{ github.ref_name }}" \
+            --title "Compliance Verifier ${{ github.ref_name }}" \
+            --notes "Reproducibly-built static verifier. SRI manifest in integrity.txt. Source SHA: ${{ github.sha }}." \
+            dist/integrity.txt \
+            compliance-verifier-${{ github.ref_name }}.tar.gz

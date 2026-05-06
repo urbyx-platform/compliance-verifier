@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Urbyx Audit Pack Verifier</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: -apple-system, system-ui, sans-serif; padding: 2rem; max-width: 720px; margin: 0 auto; color: #0f172a; line-height: 1.5; }
+  h1 { font-size: 1.75rem; margin-top: 0; }
+  h2 { font-size: 1.25rem; margin: 0 0 0.75rem 0; }
+  p { color: #475569; }
+  .dropzone { border: 2px dashed #94a3b8; border-radius: 0.5rem; padding: 3rem; text-align: center; cursor: pointer; margin: 2rem 0; transition: background 0.15s; }
+  .dropzone:hover, .dropzone.dragover { background: #f1f5f9; }
+  .verdict { margin-top: 2rem; padding: 1rem 1.25rem; border-radius: 0.5rem; }
+  .verdict.pass { background: #ecfdf5; color: #065f46; border: 1px solid #6ee7b7; }
+  .verdict.fail { background: #fef2f2; color: #991b1b; border: 1px solid #fca5a5; }
+  .verdict ul { margin: 0.75rem 0 0 0; padding-left: 1.25rem; }
+  .verdict li { margin: 0.25rem 0; }
+  .verdict li.ok { color: #047857; }
+  .verdict li.fail { color: #991b1b; font-weight: 600; }
+  .verdict li.warn { color: #92400e; }
+  .verdict li.info { color: #475569; }
+  .verdict .meta { margin-top: 0.75rem; font-size: 0.75rem; color: #64748b; }
+  .meta { font-size: 0.75rem; color: #64748b; margin-top: 2rem; line-height: 1.7; }
+  code { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 0.875em; background: #f1f5f9; padding: 0.125rem 0.25rem; border-radius: 0.25rem; }
+  a { color: #1d4ed8; }
+</style>
+</head>
+<body>
+<h1>Audit Pack Verifier</h1>
+<p>Drag an <code>audit-pack.json</code> file into the area below. Verification runs entirely in your browser - we never see the file.</p>
+
+<div id="dropzone" class="dropzone">
+  Drop <code>audit-pack.json</code> here, or click to choose a file.
+</div>
+<input id="file-input" type="file" accept=".json" hidden>
+
+<div id="verdict"></div>
+
+<p class="meta">
+  This verifier is open source: <a href="https://github.com/urbyx-platform/compliance-verifier">github.com/urbyx-platform/compliance-verifier</a><br>
+  Verifier commit: <code id="commit-sha">unknown</code><br>
+  SRI manifest: <a id="sri-link" href="#">view independent integrity hashes</a><br>
+  To verify without trusting Urbyx, fetch the SRI manifest from GitHub and diff against the hashes in your browser dev tools, OR clone the repo and run <code>pnpm --filter=@urbyx/verifier build</code> locally - reproducible builds produce byte-identical output for the same commit.
+</p>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
